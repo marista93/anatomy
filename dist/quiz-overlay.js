@@ -166,8 +166,8 @@ export function drawQuizOverlay(canvas, camera, body, surfaces, insets) {
       }
     }
   }
-  const left = Math.max(17, Math.min(width * 0.24, Math.min(...bodyXs) - 20));
-  const right = Math.min(width - 17, Math.max(width * 0.76, Math.max(...bodyXs) + 20));
+  const left = Math.max(43, Math.min(width * 0.24, Math.min(...bodyXs) - 46));
+  const right = Math.min(width - 43, Math.max(width * 0.76, Math.max(...bodyXs) + 46));
   const columns = [[], []];
   const hiddenNumbers = [];
   for (const { number, point, color } of surfaces) {
@@ -179,17 +179,17 @@ export function drawQuizOverlay(canvas, camera, body, surfaces, insets) {
     columns[anchor.x < width / 2 ? 0 : 1].push({ anchor, number, color });
   }
 
-  const top = insets.top + 16;
-  const bottom = Math.max(top, height - insets.bottom - 16);
+  const top = insets.top + 42;
+  const bottom = Math.max(top, height - insets.bottom - 42);
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
-  ctx.font = 'bold 13px system-ui, sans-serif';
+  ctx.font = 'bold 39px system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   columns.forEach((items, side) => {
     items.sort((a, b) => a.anchor.y - b.anchor.y);
-    const gap = Math.min(31, (bottom - top) / Math.max(1, items.length - 1));
-    const radius = Math.min(13, Math.max(9, gap / 2 - 1));
+    const gap = Math.min(83, (bottom - top) / Math.max(1, items.length - 1));
+    const radius = 39;
     const x = side ? right : left;
     const outward = side ? 1 : -1;
     let previous = top - gap;
